@@ -17,6 +17,27 @@
                 <div id="left-side-vendas-container">
                     <div id="vendas-top">
                         <div>
+                            <div id='carrinho-container'>
+                                <form>
+                                    <input type='text' placeholder="Nome do medicamento">
+                                    <input type='button' value='PESQUISAR' class="btn-outline theme-secondary">
+                                    <input type='button' value='CONFIRMAR' class="btn-solid theme-primary">
+                                </form>
+                                <div id="tabela-container">
+                                    <table id="tabelaProdutosVenda" class="table table-bordered">
+                                        <thead>
+                                            <th>CÓDIGO DE BARRAS (VALOR NUMÉRICO)</th>
+                                            <th>NOME PRODUTO</th>
+                                            <th>LOTE</th>
+                                            <th>VALOR POR UNIDADE</th>
+                                            <th>AÇÕES</th>
+                                        </thead>
+                                        <tbody></tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!--
                             <div id="tabela-container">
                                 <table id="tabelaProdutosVenda" class="table table-bordered">
                                     <thead>
@@ -32,6 +53,7 @@
                             <div>
                                 <p><strong>TOTAL: R$ 00,00</strong> </p>
                             </div>
+                            -->
                         </div>
                         
                     </div> <!-- TABELA -->
@@ -59,6 +81,7 @@
                         
                     </div> 
                 </div>
+                <!--
                 <div id="right-side-vendas-container">
                     <div id="vendas-add-remove-container">
                         <button id="btnAdicionar" class="btn-solid theme-primary">
@@ -68,9 +91,12 @@
                         </button>
                     </div>
                 </div>
-                  
+                -->
             </div>
         </div>
+
+
+
     </main>
 </body>
 </html>

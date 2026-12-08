@@ -73,3 +73,21 @@ export async function reporEstoque({ id_Fornecedor, total_Compra, itens }) {
     if (!response.ok) throw new Error("Erro ao repor estoque");
     return response.json();
 }
+
+export async function buscarProdutoPorNome(nome_produto) {
+    try {
+        const response = await fetch(`${API_URL}/api/produtos`, {
+
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({ nome_produto })
+
+        });
+        if (!response.ok) throw new Error("Erro ao repor estoque");
+        return response.json();
+    } catch (e) {
+        return e;
+    }
+}
