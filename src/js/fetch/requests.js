@@ -1,5 +1,6 @@
 //Fetch para vendas
 const API_URL = process.env.API_URL;
+import { verificarValor } from "../utils/verificarValor";
 import { verifyToken } from "../utils/verifyToken";
 
 export async function buscarVendas(){
@@ -20,8 +21,8 @@ export async function criarVenda({id_Funcionario, cpf, nfe, forma_Pagamento, val
 
         if (!id_cliente_response.ok) throw new Error("Erro ao consultar usuário");
 
-        id_cliente_json = id_cliente_response.json();
-        id_cliente = id_cliente_json[0]?.id ?? null;
+        const id_cliente_json = id_cliente_response.json();
+        const id_cliente = id_cliente_json[0]?.id ?? null;
 
         if (id_cliente == null) throw new Error("Usuário não encontrado");
 
@@ -76,16 +77,16 @@ export async function reporEstoque({ id_Fornecedor, total_Compra, itens }) {
 
 export async function buscarProdutoPorNome(nome_produto) {
     try {
-        const response = await fetch(`${API_URL}/api/produtos`, {
+        if (!verificarValor(nome_produto)) throw new Error("Nome inválido");
+        const response = await fetch(`${API_URL}/api/produtos/${nome_produto}`, {
 
             headers: {
                 "Content-Type": "application/json",
-                Authorization: `Bearer ${token}`,
             },
             body: JSON.stringify({ nome_produto })
 
         });
-        if (!response.ok) throw new Error("Erro ao repor estoque");
+        if (!response.ok) throw new Error("Erro ao buscar produto");
         return response.json();
     } catch (e) {
         return e;
