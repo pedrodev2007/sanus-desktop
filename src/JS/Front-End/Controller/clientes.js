@@ -99,12 +99,16 @@ async function salvarCliente() {
   renderClientes();
   closeModal('modal-cadastrar');
 
-  nome.value = '';
-  email.value = '';
-  cpf.value = '';
-  dataNascimento.value = '';
-  endereco.value = '';
-  aceitaOferta.checked = false;
+  try {
+    await requisicaoApi('/usuarios', { method: 'POST', body: dados });
+
+    closeModal('modal-cadastrar');
+
+    await buscarCliente();
+  }
+  catch (erro){
+    alert("Não foi possível cadastrar: " + erro)
+  }
 }
 
 function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
