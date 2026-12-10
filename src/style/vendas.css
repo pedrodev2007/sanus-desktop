@@ -19,10 +19,56 @@ div {
     margin-bottom: 25px; 
 }
 
-#carrinho-form {
+#produto-img {
+    width: 100px;
+}
+
+#container-modal-pesquisa-produto-venda {
+    display: none;
+}
+
+#container-produto-venda-body {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgb(224, 226, 231);
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 5px;
+}
+
+
+#container-produto-venda-body div p {
+    margin: 0;
+}
+
+#container-produto-info {
+    border: 1px solid rgb(171, 173, 192);
+    border-radius: 5px;
+    background-color: rgb(224, 226, 231);
+    min-width: 50px;
+    padding: 10px;
+}
+
+#carrinho-add-container {
+    border: 1px solid rgb(224, 226, 231);
+    border-radius: 5px;
+    padding: 10px;
+}
+
+#carrinho-search-form {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    
+}
+
+#carrinho-search-form input {
+    margin: 5px;    
+}
+
+#carrinho-add-form {
+    display: flex;
+    justify-content: space-around;
 }
 
 #right-side-main {
@@ -76,3 +122,8 @@ button {
         position: sticky;
         top: 0;
 }
+
+.main-side {
+    margin: 10px;
+}
+
