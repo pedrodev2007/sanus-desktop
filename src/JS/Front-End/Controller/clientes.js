@@ -77,7 +77,9 @@ async function buscarCliente() {
 /* ---- As três funções abaixo AINDA NÃO falam com o servidor ----
    Elas só mexem na tela. Ao recarregar, tudo volta ao que está no banco. */
 
-function salvarCliente() {
+async function salvarCliente() {
+  const cadastrar = await requisicaoApi("/clientes", { method: "POST" });
+
   const nome = document.getElementById('new-name').value;
   const email = document.getElementById('new-email').value;
   const cpf = document.getElementById('new-cpf').value;
@@ -87,12 +89,12 @@ function salvarCliente() {
   const senha = document.getElementById('new-password').value;
   const aceitaOferta = document.getElementById('defaultCheck1').checked;
 
-  if (!nome || !cpf || !email || !dataNascimento || !endereco || !telefone || !senha || !aceitaOferta) {
+  if (!nome || !cpf || !email || !dataNascimento || !endereco || !telefone || !senha) {
     alert('Preencha todos os campos.');
     return;
   }
 
-  clientes.push({ id: Date.now(), nome, email, cpf, dataNascimento, endereco, telefone, senha, aceitaOferta });
+  cadastrar.push({id: Date.now(), nome, email, cpf, dataNascimento, endereco, telefone, senha, aceitaOferta});
   listaExibida = clientes;
   renderClientes();
   closeModal('modal-cadastrar');
