@@ -39,7 +39,7 @@ export async function getTokenCartao({
 
     const BIN = String(cardNumber).replace(/\s+/g, "").slice(0,6);
     const PAYMENT_METHODS = await INSTANCE.getPaymentMethods({BIN});
-    const PAYMENT_METHOD_ID = paymentMethods?.results?.[0]?.id;
+    const PAYMENT_METHOD_ID = PAYMENT_METHODS?.results?.[0]?.id;
 
     if (!PAYMENT_METHOD_ID) throw new Error("Bandeira do cartão não identificada");
 
@@ -47,10 +47,42 @@ export async function getTokenCartao({
         token: TOKEN_RES.id,
         PAYMENT_METHOD_ID,
     };
-
 }
 
-// falta a função de processar pagamento
+export async function processarPagamento({ PEDIDO_ID, TIPO, DADOS_CARTAO=null, PARCELAS=1 }) {
+    const TOKEN_AUTH = sessionStorage.getItem("token");
+    if (!verifyToken(TOKEN_AUTH)) throw new Error("Sessão inválida ou expirada");
+
+    let cartaoPayload = undefined;
+
+    if (tipo === "cartao") {
+        const { TOKEN, PAYMENT_METHOD_ID } = await getTokenCartao(DADOS_CARTAO);
+        cartaoPayload = {
+            TOKEN,
+            PAYMENT_METHOD_ID,
+            installments: Number(PARCELAS) || 1,
+        };
+    }
+
+    const RES = await fetch(`${API_URL}/api/pagamentos`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${TOKEN_AUTH}`,
+        },
+        body: JSON.stringify({
+            PEDIDO_ID,
+            TIPO,
+            ...(cartaoPayload ? {cartao: cartaoPayload} : {}),
+        }),
+    });
+
+    const DATA = await RES.json();
+    if (!RES.ok) {
+        throw new Error(DATA.erro || DATA.error || "Erro ao processar pagamentp");
+    }
+    return DATA;
+}
 
 export async function buscarProdutoPorNome(nome_produto) {
     try {
