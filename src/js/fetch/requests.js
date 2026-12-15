@@ -1,6 +1,6 @@
 const API_URL = "https://sanus-backend.onrender.com/api";
 
-async function cadastrarProduto(produto, token) {
+export async function cadastrarProduto(produto, token) {
     const resposta = await fetch(`${API_URL}/produtos`, {
         method: "POST",
         headers: {
@@ -16,7 +16,7 @@ async function cadastrarProduto(produto, token) {
     return dados;
 }
 
-async function cadastrarProdutoImagem(id, foto, token) {
+export async function cadastrarProdutoImagem(id, foto, token) {
     const formulario = new FormData();
     formulario.append("foto", foto);
 
