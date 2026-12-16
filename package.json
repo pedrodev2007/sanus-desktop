@@ -3,6 +3,9 @@
     "@tauri-apps/cli": "^2.12.2"
   },
   "scripts": {
-	  "tauri": "tauri"
-	  }
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "mercadopago": "^3.7.0"
+  }
 }
