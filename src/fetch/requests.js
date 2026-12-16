@@ -1,6 +1,6 @@
 const API_URL = "https://sanus-backend.onrender.com/api";
-import { verificarValor } from "../utils/verificarValor";
-import { verifyToken } from "../utils/verifyToken";
+import { verificarValor } from "../utils/verificarValor.js";
+import { verifyToken } from "../utils/verifyToken.js";
 
 export async function cadastrarProduto(produto, token) {
     const resposta = await fetch(`${API_URL}/produtos`, {

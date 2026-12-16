@@ -1,6 +1,6 @@
-import { invoke } from "@tauri-apps/api/core";
+//import { invoke } from "@tauri-apps/api/core";
 
-const API_URL = '';
+const API_URL = "https://sanus-backend.onrender.com/api";
 
 export async function realizarLogin(cpf, senha) {
 	try {
@@ -12,7 +12,11 @@ export async function realizarLogin(cpf, senha) {
 			method: 'POST',
 			headers: {
 				'Content-Type': 'application/json',
-			}
+			},
+			body: JSON.stringify({
+				email: cpf,
+				senha: senha
+			})
 
 		})
 
@@ -20,10 +24,15 @@ export async function realizarLogin(cpf, senha) {
 			throw new Error(`ERRO: ${RES.status}`);
 		}
 
-		await invoke("set_session_token");
+		//await invoke("set_session_token");
 
-		return await RES.json();
+		const dadosJson = await RES.json();
+
+		sessionStorage.setItem("token", dadosJson.token);
+
+		return dadosJson;
 	} catch (e) {
+		alert(e);
 		return e;
 	}
 	

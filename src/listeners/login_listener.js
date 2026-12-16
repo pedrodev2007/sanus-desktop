@@ -9,8 +9,14 @@ BTN_LOGIN.addEventListener('click', async (event) => {
 	try {
 		const RES = await realizarLogin(INPUT_CPF.value, INPUT_SENHA.value);
 
+		if (RES.token) {
+			window.location.href = 	"/vendas/index.html";
+		}
+
+		
 		
 	} catch (e)  {
+		console.log(e);
 		alert(e);
 	}
 })

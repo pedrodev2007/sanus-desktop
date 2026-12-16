@@ -20,8 +20,8 @@ BTN_CADASTRAR.addEventListener("click", async () => {
 
         const DATA = await cadastrarProduto(PRODUTO, TOKEN);
 
-        console.log(DATA);
+        alert("Cadastro realizado com sucesso!");
     } catch (e) {
-        console.log(e);
+        alert(e);
     }
 })

@@ -6,7 +6,7 @@
     "tauri": "tauri"
   },
   "dependencies": {
-    "mercadopago": "^3.7.0"
+    "mercadopago": "^3.7.0",
     "dotenv": "^18.0.10"
   }
 }
