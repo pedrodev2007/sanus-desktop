@@ -1,3 +1,5 @@
+import { invoke } from "@tauri-apps/api/core";
+
 const API_URL = '';
 
 export async function realizarLogin(cpf, senha) {
@@ -17,6 +19,8 @@ export async function realizarLogin(cpf, senha) {
 		if (!RES.ok) {
 			throw new Error(`ERRO: ${RES.status}`);
 		}
+
+		await invoke("set_session_token");
 
 		return await RES.json();
 	} catch (e) {

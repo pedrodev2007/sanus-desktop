@@ -9,8 +9,8 @@ BTN_LOGIN.addEventListener('click', async (event) => {
 	try {
 		const RES = await realizarLogin(INPUT_CPF.value, INPUT_SENHA.value);
 
-		console.log(RES);
+		
 	} catch (e)  {
-		console.log(e);
+		alert(e);
 	}
 })
