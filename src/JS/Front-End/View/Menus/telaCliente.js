@@ -21,7 +21,7 @@ const telaCliente = `
                         <th style="width: 33.3%;">NOME</th>
                         <th style="width: 33.3%;">EMAIL</th>
                         <th style="width: 33.3%;">NÚMERO DO CPF</th>
-                        <th style="width: 33.3%;">ENDEREÇO</th>
+                        <th style="width: 33.3%;">DATA NASCIMENTO</th>  
                         <th style="width: 33.3%;">TELEFONE</th>
                     </tr>
                 </thead>

@@ -40,7 +40,7 @@ function renderClientes(data = listaExibida) {
       <td>${escaparHtmlCliente(c.nome)}</td>
       <td>${escaparHtmlCliente(c.email)}</td>
       <td>${escaparHtmlCliente(c.cpf)}</td>
-      <td>${escaparHtmlCliente(c.logradouro)}</td>
+      <td>${escaparHtmlCliente(c.data_nasc)}</td>
       <td>${escaparHtmlCliente(c.telefone)}</td>
     `;
     tbody.appendChild(tr);
@@ -78,31 +78,42 @@ async function buscarCliente() {
    Elas só mexem na tela. Ao recarregar, tudo volta ao que está no banco. */
 
 async function salvarCliente() {
-  const cadastrar = await requisicaoApi("/clientes", { method: "POST" });
 
-  const nome = document.getElementById('new-name').value;
-  const email = document.getElementById('new-email').value;
-  const cpf = document.getElementById('new-cpf').value;
-  const dataNascimento = document.getElementById('new-birthday').value;
-  const endereco = document.getElementById('new-address').value;
-  const telefone = document.getElementById('new-telephone').value;
-  const senha = document.getElementById('new-password').value;
-  const aceitaOferta = document.getElementById('defaultCheck1').checked;
+  const nome = document.getElementById('new-name').value.trim();
+  const email = document.getElementById('new-email').value.trim();
+  const cpf = document.getElementById('new-cpf').value.trim();
+  const dataNascimento = document.getElementById('new-birthday').value.trim();
+  const telefone = document.getElementById('new-telephone').value.trim();
+  const senha = document.getElementById('new-password').value.trim();
+  const aceitaOferta = Boolean(document.getElementById('defaultCheck1').checked);
 
-  if (!nome || !cpf || !email || !dataNascimento || !endereco || !telefone || !senha) {
+  if (!nome || !cpf || !email || !dataNascimento || !telefone || !senha) {
     alert('Preencha todos os campos.');
     return;
   }
 
-  cadastrar.push({id: Date.now(), nome, email, cpf, dataNascimento, endereco, telefone, senha, aceitaOferta});
-  listaExibida = clientes;
-  renderClientes();
-  closeModal('modal-cadastrar');
+  const dados = {
+    nome,
+    email,
+    cpf,
+    dataNascimento,
+    telefone,
+    senha,
+    aceitaOferta,
+  };
+
 
   try {
     await requisicaoApi('/usuarios', { method: 'POST', body: dados });
 
     closeModal('modal-cadastrar');
+    document.getElementById('new-name').value = '';
+    document.getElementById('new-email').value = '';
+    document.getElementById('new-cpf').value = '';
+    document.getElementById('new-birthday').value = '';
+    document.getElementById('new-telephone').value = '';
+    document.getElementById('new-password').value = '';
+    document.getElementById('defaultCheck1').checked = false;
 
     await buscarCliente();
   }
