@@ -73,8 +73,6 @@
     background-color: var(--corFundoBotaoOpcaoEscuro);
 }
 
-
-
 .form-field {
     margin-bottom: 20%;
 }
@@ -82,4 +80,9 @@
 .barra-pesquisa-escuro {
     background-color: var(--cinza);
     color: white;
+}
+
+.header-historico {
+    display: flex;
+    margin-bottom: 2rem;
 }

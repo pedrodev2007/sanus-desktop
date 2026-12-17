@@ -5,13 +5,44 @@ function renderizarElementos(htmlPagina) {
         coluna.innerHTML = htmlPagina;
 
         if(document.documentElement.classList.contains("fundo-escuro")) {
-            const tabelaEstoque = document.getElementById("tabelaEstoque");
-            const barraPesquisa = document.getElementById("inputCodigoBarras");
-            if(tabelaEstoque) {
-                tabelaEstoque.classList.toggle("tabelaEstoque-escuro")
+            const tabelaCliente = document.getElementById("tabelaCliente");
+            const barraPesquisaCliente = document.getElementById("search-client-cpf");
+            const nomeTabelaCliente = document.getElementById("nomeTabela");
+            const emailTabelaCliente = document.getElementById("emailTabela");
+            const cpfTabelaCliente = document.getElementById("cpfTabela");
+            const dataNascTabelaCliente = document.getElementById("dataNascTabela");
+            const telefoneTabelaCliente = document.getElementById("telefoneTabela");
+            const modalCadastro = document.getElementById("modalCard");
+            const groupLabel = document.querySelectorAll(".form-group");
+            if(tabelaCliente) {
+                tabelaCliente.classList.toggle("escuro")
             }
-            if(barraPesquisa) {
-                barraPesquisa.classList.toggle("barra-pesquisa-escuro")
+            if(barraPesquisaCliente) {
+                barraPesquisaCliente.classList.toggle("escuro")
+            }
+            if(nomeTabelaCliente) {
+                nomeTabelaCliente.classList.toggle("escuro");
+            }
+            if(emailTabelaCliente) {
+                emailTabelaCliente.classList.toggle("escuro");
+            }
+            if(cpfTabelaCliente) {
+                cpfTabelaCliente.classList.toggle("escuro");
+            }
+            if(dataNascTabelaCliente) {
+                dataNascTabelaCliente.classList.toggle("escuro");
+            }
+            if(telefoneTabelaCliente) {
+                telefoneTabelaCliente.classList.toggle("escuro");
+            }
+            if(modalCadastro) {
+                modalCadastro.classList.toggle("escuro");
+            }
+            if(groupLabel) {
+                console.log(groupLabel);
+                groupLabel.forEach(label => {
+                    label.classList.toggle("escuro");
+                });
             }
         }
     }

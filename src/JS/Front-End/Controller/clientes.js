@@ -82,7 +82,7 @@ async function salvarCliente() {
   const nome = document.getElementById('new-name').value.trim();
   const email = document.getElementById('new-email').value.trim();
   const cpf = document.getElementById('new-cpf').value.trim();
-  const dataNascimento = document.getElementById('new-birthday').value.trim();
+  const dataNascimento = document.getElementById('new-birthday').value;
   const telefone = document.getElementById('new-telephone').value.trim();
   const senha = document.getElementById('new-password').value.trim();
   const aceitaOferta = Boolean(document.getElementById('defaultCheck1').checked);
@@ -96,7 +96,7 @@ async function salvarCliente() {
     nome,
     email,
     cpf,
-    dataNascimento,
+    data_Nasc: dataNascimento,
     telefone,
     senha,
     aceitaOferta,
@@ -104,7 +104,7 @@ async function salvarCliente() {
 
 
   try {
-    await requisicaoApi('/usuarios', { method: 'POST', body: dados });
+    await requisicaoApi('/clientes', { method: 'POST', body: dados });
 
     closeModal('modal-cadastrar');
     document.getElementById('new-name').value = '';
