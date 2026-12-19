@@ -27,9 +27,10 @@ const telaEstoque = `
 									<th>CÓDIGO DE BARRAS (VALOR NUMÉRICO)</th>
 									<th>NOME PRODUTO</th>
 									<th>QUANTIDADE</th>
+									<th>Posição</th>
+									<th>Validade</th>
 									<th>LOTE</th>
 									<th>VALOR UNITÁRIO</th>
-									<th>AÇÕES</th>
 								</thead>
 								<tbody id="estoque-table-body">
 								</tbody>

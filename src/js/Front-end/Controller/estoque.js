@@ -39,9 +39,10 @@ function renderEstoque(lista) {
       <td>${escaparHtml(item.cod_barras)}</td>
       <td>${escaparHtml(item.nome)}</td>
       <td>${escaparHtml(item.qnt)}</td>
+      <td>${escaparHtml(item.posicao)}</td>
+      <td>${escaparHtml(item.validade)}</td>
       <td>${escaparHtml(item.lote)}</td>
       <td>${formatarMoedaEstoque(item.valor_Unitario)}</td>
-      <td></td>
     `;
     tbody.appendChild(tr);
   }
