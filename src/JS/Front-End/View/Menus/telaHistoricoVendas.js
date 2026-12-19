@@ -18,7 +18,7 @@ const telaHistoricoVenda = `
         </div>
 
         <div class="table-container">
-          <table>
+          <table id="tabelaHistoricoVenda">
             <thead>
               <tr>
                 <th style="width: 33.3%;" class="" id="valorTabela">VALOR</th>

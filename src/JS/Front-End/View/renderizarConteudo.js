@@ -5,7 +5,7 @@ function renderizarElementos(htmlPagina) {
         coluna.innerHTML = htmlPagina;
 
         if(document.documentElement.classList.contains("fundo-escuro")) {
-            const tabelaEstoque = document.getElementById("tabelaEstoque");
+            const tabelaHistoricoVenda = document.getElementById("tabelaHistoricoVenda");
             const barraPesquisa = document.getElementById("inputCodigoBarras");
 
             const pesquisaHistorico = document.getElementById("buscaHistorico");
@@ -14,8 +14,8 @@ function renderizarElementos(htmlPagina) {
             const valorTabelaHistorico = document.getElementById("valorTabela");
             const relatorioTabelaHistorico = document.getElementById("relatorioTabela");
 
-            if(tabelaEstoque) {
-                tabelaEstoque.classList.toggle("fundo-escuro")
+            if(tabelaHistoricoVenda) {
+                tabelaHistoricoVenda.classList.toggle("escuro")
             }
             if(barraPesquisa) {
                 barraPesquisa.classList.toggle("fundo-escuro")
