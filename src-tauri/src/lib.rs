@@ -1,15 +1,22 @@
 mod commands;
-
-use commands::commands::{
-  set_session_token,
-  get_session_token,
-  clear_session_token,
-  SessionState,
-};
+use std::time::Duration;
+use tokio::sync::RwLock;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+
+  let saved_token = commands::get_keyring_entry().ok().and_then(|entry| entry.get_password().ok());
+
+  let http_client = reqwest::Client::builder()
+    .timeout(Duration::from_secs(15))
+    .build()
+    .expect("Falha ao criar cliente HTTP");
+
   tauri::Builder::default()
+    .manage(commands::AppState {
+      token: RwLock::new(saved_token),
+      http_client,
+    })
     .setup(|app| {
       if cfg!(debug_assertions) {
         app.handle().plugin(
@@ -21,9 +28,8 @@ pub fn run() {
       Ok(())
     })
     .invoke_handler(tauri::generate_handler![
-      set_session_token,
-      get_session_token,
-      clear_session_token
+      commands::login,
+      commands::logout
     ])
     .run(tauri::generate_context!())
     .expect("error while building tauri application");
