@@ -5,7 +5,8 @@ use tokio::sync::RwLock;
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
 
-  let saved_token = commands::get_keyring_entry().ok().and_then(|entry| entry.get_password().ok());
+  let saved_token = commands::get_keyring_entry("access_token").ok().and_then(|entry| entry.get_password().ok());
+  let user_id_value = commands::get_keyring_entry("id").ok().and_then(|entry| entry.get_password().ok());
 
   let http_client = reqwest::Client::builder()
     .timeout(Duration::from_secs(15))
@@ -16,6 +17,7 @@ pub fn run() {
     .manage(commands::AppState {
       token: RwLock::new(saved_token),
       http_client,
+      user_id: RwLock::new(user_id_value),
     })
     .setup(|app| {
       if cfg!(debug_assertions) {
