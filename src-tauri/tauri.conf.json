@@ -2,7 +2,7 @@
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "Sistema Sanus",
   "version": "0.1.0",
-  "identifier": "com.tauri.dev",
+  "identifier": "com.sanusdesktopprojetointegrador.dev",
   "build": {
     "frontendDist": ".",
     "devUrl": "http://localhost:3000",
@@ -10,6 +10,7 @@
     "beforeBuildCommand": ""
   },
   "app": {
+    "withGlobalTauri": true,
     "windows": [
       {
         "title": "Sanus",
