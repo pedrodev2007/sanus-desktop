@@ -1,0 +1,88 @@
+body {
+	padding: 5px;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    height: 100%;
+}
+
+#user-card {
+	display: flex;
+
+	border: 1px solid #d8d8d8;
+	border-radius: 10px;
+}
+
+#left-side {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	margin: 0;
+}
+
+#figure-profile-picture {
+	margin: 10px;
+	padding: 0;
+}
+
+#right-side {
+	display: flex;
+	padding: 0;
+	margin: 0;
+	margin-top: 10px;
+}
+.right-side-info {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+}
+
+.right-side-info div {
+	display: flex;
+}
+
+.right-side-info p {
+	white-space: nowrap;
+	margin-right: 20px;
+	margin-bottom: 10px;
+}
+
+#funcionario-cpf {
+	margin-right: 0;
+}
+
+#show-cpf {
+	border: none;
+	background-color: white;
+	display: flex;
+	align-items: center;
+	margin-left: 5px;
+	margin-bottom: 10px;
+}
+
+
+#show-cpf span{
+	height: 50%;
+}
+
+#right-side-info-two {
+	margin-right: 10px;
+}
+
+#right-side-info-two p {
+	min-width: 160px;
+}
+
+
+
+
+
+
