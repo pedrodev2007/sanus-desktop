@@ -3,9 +3,155 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <script type="module" src="../src/js/view/TabelaView.js"></script>
+    <link rel="stylesheet" href="../src/style/vendas.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
+    <title>Vendas</title>
 </head>
-<body>
+<body style="background-color: white;">
+    <main>
+        <div id="container-modal-pesquisa-produto-venda"></div>
+
+        <div id="container-main">
+            
+            <div id="right-side-main" class="main-side">
+                <div id="left-side-vendas-container">
+                    <div id="vendas-top">
+                        <div>
+                            <div id='carrinho-container'>
+                                
+                                <div id="tabela-container">
+                                    <table id="tabelaProdutosVenda" class="table table-bordered">
+                                        <thead>
+                                            <th>CÓDIGO DE BARRAS (VALOR NUMÉRICO)</th>
+                                            <th>NOME PRODUTO</th>
+                                            <th>LOTE</th>
+                                            <th>VALOR POR UNIDADE</th>
+                                            <th>AÇÕES</th>
+                                        </thead>
+                                        <tbody>
+                                            
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div>
+                                    <p id="valor-total-produtos"><strong>TOTAL: R$ 00,00</strong> </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div> <!-- TABELA -->
+                    <div id="vendas-form-container">
+                        <form id="vendas-form" action="" method="post">
+                            <div id="vendas-combobox-input">
+                                <select class="btn-outline theme-secondary" name="formaPagamento" id="formaPagamento">
+                                    <option value="">FORMA DE PAGAMENTO</option>
+                                    <option value="dinheiro">DINHEIRO EM ESPÉCIE</option>
+                                    <option value="credito">CRÉDITO</option>
+                                    <option value="debito">DÉBITO</option>
+                                </select>
+                                <input name="cpf" id="campo_cpf" type="text" placeholder="CPF DO CLIENTE...">
+                            </div> <!-- FORMA DE PAGAMENTO E CPF -->
+                            
+                            <div id="vendas-final-btn">
+                                <input id="btnLimparTudo" class="btn-outline theme-secondary" type="reset" value="LIMPAR TUDO">
+                                <input id="btnLimparCampos" class="btn-outline theme-secondary" type="reset" value="LIMPAR CAMPOS">
+                                <input id="btnConfirmar" class="btn-solid theme-primary" type="submit" value="CONFIRMAR">
+                            </div> <!-- BOTÕES -->
+                        </form>
+                        
+                    </div> 
+                </div>
+                <!--
+                <div id="right-side-vendas-container">
+                    <div id="vendas-add-remove-container">
+                        <button id="btnAdicionar" class="btn-solid theme-primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-plus" viewBox="0 0 16 16">
+                                <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                -->
+            </div>
+            <div id="left-side-main" class="main-side">
+                <div id="carrinho-add-container">
+                    <form id="carrinho-search-form">
+                        <input id="nome-medicamento" name="nome-medicamento" type='text' placeholder="Nome do medicamento">
+                        <input id="btn-pesquisar" type='button' value='PESQUISAR' class="btn-outline theme-secondary">
+                    </form>
+                    <div id='container-produto-venda-body'>
+                        <div id='container-produto-img'>
+                            <figure>
+                                <img id='produto-img' src=''>
+                            </figure>
+                        </div>
+                        <div id="container-produto-info">
+                            <p id="nome-produto-info">Nome do medicamento: ---</p>
+                            <p id="lote-produto-info">Lote: ---</p>
+                            <p id="valor-produto-info">Valor: ---</p>
+                        </div>
+                    </div>
+                    <div>
+                        <form id="carrinho-add-form">
+                            <input id="btn-restaurar" type='button' value='RESTAURAR' class="btn-outline theme-secondary">
+                            <input id="btn-add" type='button' value='ADICIONAR' class="btn-outline theme-secondary">
+                        </form>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+
+        <!-- adaptar o modal abaixo... ele precisa ser focado para crédito e débito -->
+
+        <!-- <section class="page-view active container section-padding">
+            <div class="checkout-card">
+                <h2 class="checkout-title">RESUMO E PAGAMENTO</h2>
+                <div class="payment-methods">
+                    <label class="method-tab active" id="tab-card" onclick="selectPaymentMethod('card')"><input type="radio" name="paymentMethod" value="card" checked><span>Cartão de Crédito</span></label>
+                    <label class="method-tab" id="tab-pix" onclick="selectPaymentMethod('pix')"><input type="radio" name="paymentMethod" value="pix"><span>PIX</span></label>
+                </div>
+                <div id="form-card-section" class="payment-form-section">
+                    <form id="form-checkout">
+                        <div class="form-group"><label>NÚMERO DO CARTÃO</label><div id="form-checkout__cardNumber" class="mp-card-field"></div></div>
+                        <div class="form-row">
+                            <div class="form-group"><label>VALIDADE</label><div id="form-checkout__expirationDate" class="mp-card-field"></div></div>
+                            <div class="form-group"><label>CVV</label><div id="form-checkout__securityCode" class="mp-card-field"></div></div>
+                        </div>
+                        <div class="form-group"><label>NOME IMPRESSO NO CARTÃO</label><input id="form-checkout__cardholderName" type="text" autocomplete="cc-name"></div>
+                        <div class="form-row">
+                            <div class="form-group"><label>BANCO EMISSOR</label><select id="form-checkout__issuer"></select></div>
+                            <div class="form-group"><label>PARCELAS</label><select id="form-checkout__installments"></select></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label>DOCUMENTO</label><select id="form-checkout__identificationType"></select></div>
+                            <div class="form-group"><label>NÚMERO DO DOCUMENTO</label><input id="form-checkout__identificationNumber" type="text"></div>
+                        </div>
+                        <div class="form-group"><label>E-MAIL</label><input id="form-checkout__cardholderEmail" type="email" autocomplete="email"></div>
+                    </form>
+                </div>
+                <div id="pix-section" class="payment-form-section hidden">
+                    <div class="pix-box">
+                        <div class="qr-placeholder"><img id="pixQrCode" alt="QR Code PIX" hidden style="max-width: 220px;"></div>
+                        <p id="pixStatus">Ao concluir, o QR Code e o código PIX serão gerados aqui.</p>
+                        <button id="copyPixButton" class="btn btn-outline" type="button" onclick="copyPixCode()" disabled>COPIAR CÓDIGO PIX</button>
+                    </div>
+                </div>
+                <div class="checkout-summary-box">
+                    <div class="summary-row total-row"><span>VALOR TOTAL:</span><span id="checkoutTotal">R$ 0,00</span></div>
+                </div>
+                <div class="checkout-actions">
+                    <a href="../carrinho/index.html" class="btn btn-outline" style="text-decoration:none;">CANCELAR</a>
+                    <button id="payButton" class="btn btn-primary" type="button" onclick="processPayment()">CONCLUIR PAGAMENTO</button>
+                </div>
+            </div>
+        </section> -->
+        
+
+
+    </main>
     
 </body>
 </html>

@@ -1,0 +1,129 @@
+body {
+    margin: 0;
+    padding: 0;
+    height: 100dvh;
+}
+
+main {
+    height: 100%;
+}
+
+#container-main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+div {
+    margin-bottom: 25px; 
+}
+
+#produto-img {
+    width: 100px;
+}
+
+#container-modal-pesquisa-produto-venda {
+    display: none;
+}
+
+#container-produto-venda-body {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgb(224, 226, 231);
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 5px;
+}
+
+
+#container-produto-venda-body div p {
+    margin: 0;
+}
+
+#container-produto-info {
+    border: 1px solid rgb(171, 173, 192);
+    border-radius: 5px;
+    background-color: rgb(224, 226, 231);
+    min-width: 50px;
+    padding: 10px;
+}
+
+#carrinho-add-container {
+    border: 1px solid rgb(224, 226, 231);
+    border-radius: 5px;
+    padding: 10px;
+}
+
+#carrinho-search-form {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+}
+
+#carrinho-search-form input {
+    margin: 5px;    
+}
+
+#carrinho-add-form {
+    display: flex;
+    justify-content: space-around;
+}
+
+#right-side-main {
+    height: 700px;
+    padding: 50px;
+    display: flex;
+    flex-direction: row;
+    border: 1px solid #d8d8d8;
+    border-radius: 50px;
+}
+
+#formaPagamento {
+	border-radius: 0px;
+}
+
+#vendas-top {
+    display: flex;
+}
+
+#vendas-add-remove-container {
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 0px;
+}
+
+#vendas-combobox-input {
+    display: flex;
+    justify-content: space-between;
+}
+
+#vendas-final-btn {
+    display: flex;
+    justify-content: right;
+}
+
+#vendas-final-btn input {
+    margin: 5px;
+}
+
+button {
+    margin: 10px;
+}
+
+#tabela-container {
+    overflow-y: auto;
+    height: 300px;
+    margin: 0;
+}
+
+#tabela-container thead th {
+        position: sticky;
+        top: 0;
+}
+
+.main-side {
+    margin: 10px;
+}
+
